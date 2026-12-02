@@ -21,11 +21,19 @@ def power(a, b):
 history = []
 
 while True:
-  choice = input("What type of math problem do you want to do? addition, subtraction, multiplication, division, square root, power, history, or quit? ").lower().strip()
+  choice = input("What type of math problem do you want to do? addition, subtraction, multiplication, division, square root, power, history, clear history, or quit? ").lower().strip()
   if choice == "quit":
     break
   if choice == "history":
-    print(history)
+    if len(history) == 0:
+      print("You have no history")
+    else:
+      for item in history:
+        print(item)
+    continue
+  if choice == "clear history":
+    history.clear()
+    print("History has been cleared!")
     continue
   try:
     num1 = float(input("What is your first number? "))
@@ -62,4 +70,4 @@ while True:
     print(f"Answer = {result:g}")
     history.append(f"{num1:g} ^ {num2:g} = {result:g}")
   else:
-    print("Please type addition, subtraction, multiplication, division, square root, power, history, or quit.")
+    print("Please type addition, subtraction, multiplication, division, square root, power, history, clear history, or quit.")
