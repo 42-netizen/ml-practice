@@ -18,10 +18,15 @@ def square_root(a):
 def power(a, b):
   return math.pow(a, b)
 
+history = []
+
 while True:
-  choice = input("What type of math problem do you want to do? addition, subtraction, multiplication, division, square root, power, or quit? ").lower().strip()
+  choice = input("What type of math problem do you want to do? addition, subtraction, multiplication, division, square root, power, history, or quit? ").lower().strip()
   if choice == "quit":
     break
+  if choice == "history":
+    print(history)
+    continue
   try:
     num1 = float(input("What is your first number? "))
     if choice != "square root":
@@ -30,19 +35,31 @@ while True:
     print("Numbers only please!")
     continue
   if choice == "addition":
-    print(f"Answer = {add(num1, num2):g}")
+    result = add(num1, num2)
+    print(f"Answer = {result:g}")
+    history.append(f"{num1:g} + {num2:g} = {result:g}")
   elif choice == "subtraction":
-    print(f"Answer = {subtract(num1, num2):g}")
+    result = subtract(num1, num2)
+    print(f"Answer = {result:g}")
+    history.append(f"{num1:g} - {num2:g} = {result:g}")
   elif choice == "multiplication":
-    print(f"Answer = {multiply(num1, num2):g}")
+    result = multiply(num1, num2)
+    print(f"Answer = {result:g}")
+    history.append(f"{num1:g} * {num2:g} = {result:g}")
   elif choice == "division":
     if num2 == 0:
       print("You cannot divide by zero.")
     else:
-      print(f"Answer = {divide(num1, num2):g}")
+      result = divide(num1, num2)
+      print(f"Answer = {result:g}")
+      history.append(f"{num1:g} / {num2:g} = {result:g}")
   elif choice == "square root":
-    print(f"Answer = {square_root(num1):g}")
+    result = square_root(num1)
+    print(f"Answer = {result:g}")
+    history.append(f"sqrt({num1:g}) = {result:g}")
   elif choice == "power":
-    print(f"Answer = {power(num1, num2):g}")
+    result = power(num1, num2)
+    print(f"Answer = {result:g}")
+    history.append(f"{num1:g} ^ {num2:g} = {result:g}")
   else:
-    print("Please type addition, subtraction, multiplication, division, square root, power, or quit.")
+    print("Please type addition, subtraction, multiplication, division, square root, power, history, or quit.")
